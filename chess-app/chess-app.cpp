@@ -154,8 +154,8 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             const long size = 64l;      // tile's dimensions, i.e. size x size
             const long gap = 0l;        // spacing between tiles on grid
 
-            auto light = RGB(247, 209, 166);
-            auto dark = RGB(102, 51, 0);
+            const auto light = RGB(247, 209, 166);
+            const auto dark = RGB(102, 51, 0);
             HBRUSH hBrush = CreateSolidBrush(light);
             HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, hBrush);
             bool colour = 1;
