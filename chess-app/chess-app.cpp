@@ -158,15 +158,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             constexpr auto dark = RGB(102, 51, 0);
             const HBRUSH lightBrush = CreateSolidBrush(light);
             const HBRUSH darkBrush = CreateSolidBrush(dark);
-            const HBRUSH hOldBrush = static_cast<HBRUSH>(SelectObject(hdc, lightBrush);
+            const HBRUSH hOldBrush = static_cast<HBRUSH>(SelectObject(hdc, lightBrush));
 
             for (int i = 0; i < 8; i++)
             {
-                long x1 = start + i * (size + gap);
+                const long x1 = start + i * (size + gap);
 
                 for (int j = 0; j < 8; j++)
                 {
-                    long y1 = start + j * (size + gap);
+                    const long y1 = start + j * (size + gap);
 
 					SelectObject(hdc, (i + j) % 2 == 0 ? lightBrush : darkBrush);
                     Rectangle(hdc, x1, y1, x1 + size, y1 + size);
