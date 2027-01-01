@@ -150,15 +150,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
             //
             // Drawing the chess board
             //
-            const long start = 20l;     // start - top left corner of grid
-            const long size = 64l;      // tile's dimensions, i.e. size x size
-            const long gap = 0l;        // spacing between tiles on grid
+            constexpr long start = 20l;     // start - top left corner of grid
+            constexpr long size = 64l;      // tile's dimensions, i.e. size x size
+            constexpr long gap = 0l;        // spacing between tiles on grid
 
-            const auto light = RGB(247, 209, 166);
-            const auto dark = RGB(102, 51, 0);
-            HBRUSH lightBrush = CreateSolidBrush(light);
-			HBRUSH darkBrush = CreateSolidBrush(dark);
-            HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, lightBrush);
+            constexpr auto light = RGB(247, 209, 166);
+            constexpr auto dark = RGB(102, 51, 0);
+            const HBRUSH lightBrush = CreateSolidBrush(light);
+            const HBRUSH darkBrush = CreateSolidBrush(dark);
+            const HBRUSH hOldBrush = static_cast<HBRUSH>(SelectObject(hdc, lightBrush);
 
             for (int i = 0; i < 8; i++)
             {
