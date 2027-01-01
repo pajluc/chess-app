@@ -156,47 +156,26 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
             const auto light = RGB(247, 209, 166);
             const auto dark = RGB(102, 51, 0);
-            HBRUSH hBrush = CreateSolidBrush(light);
-            HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, hBrush);
-            bool colour = 1;
+            HBRUSH lightBrush = CreateSolidBrush(light);
+			HBRUSH darkBrush = CreateSolidBrush(dark);
+            HBRUSH hOldBrush = (HBRUSH)SelectObject(hdc, lightBrush);
 
             for (int i = 0; i < 8; i++)
             {
-                if (colour)
-                {
-                    hOldBrush = (HBRUSH)SelectObject(hdc, CreateSolidBrush(dark));
-                    colour = 0;
-                }
-                else
-                {
-                    hOldBrush = (HBRUSH)SelectObject(hdc, CreateSolidBrush(light));
-                    colour = 1;
-                }
-
-                long xpos = i * (size + gap);
-                long x1 = start + xpos;
-                long x2 = start + size + xpos;
+                long x1 = start + i * (size + gap);
 
                 for (int j = 0; j < 8; j++)
                 {
-                    if (colour)
-                    {
-                        hOldBrush = (HBRUSH)SelectObject(hdc, CreateSolidBrush(dark));
-                        colour = 0;
-                    }
-                    else
-                    {
-                        hOldBrush = (HBRUSH)SelectObject(hdc, CreateSolidBrush(light));
-                        colour = 1;
-                    }
+                    long y1 = start + j * (size + gap);
 
-                    long ypos = j * (size + gap);
-                    long y1 = start + ypos;
-                    long y2 = start + size + ypos;
-
-                    Rectangle(hdc, x1, y1, x2, y2);
+					SelectObject(hdc, (i + j) % 2 == 0 ? lightBrush : darkBrush);
+                    Rectangle(hdc, x1, y1, x1 + size, y1 + size);
                 }
             }
+
+            SelectObject(hdc, hOldBrush);
+			DeleteObject(lightBrush);
+			DeleteObject(darkBrush);
 
             EndPaint(hWnd, &ps);
         }
